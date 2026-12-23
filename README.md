@@ -1,283 +1,174 @@
+# Responsive Internship Board
 
-# InternHub – Responsive Internship Board
+A full-stack internship listing platform built using HTML, CSS, JavaScript, Node.js, Express.js and SQLite.
 
 ## Project Overview
 
-InternHub is a responsive internship listing website developed using HTML, CSS and JavaScript.
+The Responsive Internship Board allows users to explore internship opportunities, search internship listings and submit applications through an application form.
 
-It helps students explore fictional internship opportunities across multiple domains.
+### Features
 
-## Technologies Used
+- Responsive internship listing interface.
+- Internship data loaded from the backend API.
+- Search and filtering functionality.
+- Application form with client-side and server-side validation.
+- Duplicate application handling.
+- Rate limiting to protect application endpoints.
+- Security headers for HTTP responses.
+- Parameterized SQL queries to reduce SQL injection risks.
+- Loading and error handling for API requests.
 
+## Technology Stack
+
+**Frontend**
 - HTML5
 - CSS3
-- JavaScript (Vanilla JS)
-- Git and GitHub
+- JavaScript
 
-## Features
-
-- Responsive mobile, tablet and desktop design
-- Internship listing cards
-- Live search functionality
-- Domain-based filtering
-- Work-mode filtering
-- Combined search and filters
-- Internship details dialog
-- Application form with validation
-- Empty state
-- Loading state
-- Error and retry state
-- Keyboard accessibility
-- Reduced-motion support
-
-## Internship Domains
-
-1. Full Stack Development
-2. UI/UX
-3. Data Analytics
-4. Cyber Security
-
-## Project Structure
-
-responsive-internship-board/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
-
-## How to Run
-
-1. Clone this repository.
-2. Open the folder in VS Code.
-3. Install the Live Server extension.
-4. Right-click index.html.
-5. Select Open with Live Server.
-
-## Testing Error State
-
-Open the website with:
-
-?demoError=1
-
-This demonstrates the error and retry functionality.
-
-## Data Source
-
-The project uses five fictional internship records
-provided in the EdVyro project pack.
-
-## Application Form
-
-The application form is a frontend demonstration.
-No real applications are transmitted or stored.
-
-## Screenshots
-
-Add screenshots of:
-- Desktop homepage
-- Mobile homepage
-- Search results
-- Filtered results
-- Internship details
-
-## Live Demo
-
-Add your deployed website URL here.
-
-## GitHub Repository
-
-[Add your GitHub repository URL here.](https://github.com/Prashantkumar0987/responsive-internship-board.git)
-
-## Author
-
-Prashant Kumar
-
-## Screenshots
-
-### Desktop Homepage
-![Desktop](c:\Users\prash\OneDrive\Pictures\Screenshots\desktop.png.png)
-
-### Mobile Homepage
-![Mobile](c:\Users\prash\OneDrive\Pictures\Screenshots\mobile.png.jpeg )
-
-### Search Results
-![Search](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
-
-### Filtered Results
-![Filter](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
-
-### Internship Details
-![Details](c:\Users\prash\OneDrive\Pictures\Screenshots\details.png.png)
-
-## Live Demo
-https://prashantkumar0987.github.io/responsive-internship-board/
-
-
-
-# Backend – REST API Documentation
-
-## Overview
-
-The InternHub backend is a RESTful API developed using Node.js, Express.js and SQLite. It supports internship management through CRUD operations, input validation and pagination.
-
-## Technologies
-
+**Backend**
 - Node.js
 - Express.js
 - SQLite
-- Better-SQLite3
-- JavaScript
-- Postman
+- better-sqlite3
 
-## Installation
+**Testing**
+- Node.js built-in test runner
+
+## Project Structure
+
+```text
+responsive-internship-board/
+│
+├── .gitignore
+├── README.md
+│
+└── backend/
+    ├── database/
+    │   ├── db.js
+    │   └── schema.sql
+    │
+    ├── public/
+    │   ├── index.html
+    │   ├── board.js
+    │   ├── fetch-json.js
+    │   ├── styles.css
+    │   └── validate-application.js
+    │
+    ├── routes/
+    │   └── internships.js
+    │
+    ├── shared/
+    │   └── validate-application.js
+    │
+    ├── src/
+    │   ├── app.js
+    │   ├── app-helpers.js
+    │   ├── applications.js
+    │   └── security.js
+    │
+    ├── test/
+    │   ├── security.test.js
+    │   └── test-db.js
+    │
+    ├── package.json
+    ├── server.js
+    └── seed.js
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Prashantkumar0987/responsive-internship-board.git
+```
 
+### 2. Navigate to the backend folder
+
+```bash
 cd responsive-internship-board/backend
+```
 
+### 3. Install dependencies
+
+```bash
 npm install
 ```
 
-## Environment Configuration
-
-Create a `.env` file inside the backend folder:
-
-```env
-PORT=5000
-NODE_ENV=development
-DATABASE_PATH=./internships.db
-```
-
-## Run the Application
-
-Start development server:
-
-```bash
-npm run dev
-```
-
-Start production server:
-
-```bash
-npm start
-```
-
-API Base URL:
-
-`http://localhost:5000`
-
-## Database Setup
-
-The project uses SQLite with Better-SQLite3.
-
-The database table is automatically created using:
-
-`database/schema.sql`
-
-To insert sample internship records:
+### 4. Seed the internship database
 
 ```bash
 npm run seed
 ```
 
-Five sample internship records are included.
+### 5. Start the server
+
+```bash
+npm start
+```
+
+The application runs at:
+
+```text
+http://localhost:5000
+```
+
+Open this address in your browser to access the internship board.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/internships` | Get all internships |
-| GET | `/api/internships/:id` | Get internship by ID |
-| POST | `/api/internships` | Create internship |
-| PUT | `/api/internships/:id` | Update internship |
-| DELETE | `/api/internships/:id` | Delete internship |
-| GET | `/api/health` | Database health check |
+| GET | `/api/health` | Check API and database status |
+| GET | `/api/internships` | Retrieve internship listings |
+| GET | `/api/internships/:id` | Retrieve an internship by ID |
+| POST | `/api/internships` | Create an internship |
+| PUT | `/api/internships/:id` | Update an internship |
+| DELETE | `/api/internships/:id` | Delete an internship |
+| POST | `/api/applications` | Submit an internship application |
 
-## Pagination
+## Security Implementation
 
-Example:
-
-`GET /api/internships?page=1&limit=5`
-
-Response includes:
-
-- Current page
-- Records per page
-- Total records
-- Total pages
-
-Maximum page limit: 100 records.
-
-## POST Request Example
-
-Endpoint:
-
-`POST /api/internships`
-
-Content-Type: `application/json`
-
-```json
-{
-  "title": "Backend Developer Intern",
-  "company": "Example Technologies",
-  "domain": "Full Stack Development",
-  "location": "Remote",
-  "work_mode": "Remote",
-  "description": "Work with Node.js and Express.",
-  "stipend": "8000/month",
-  "duration": "3 Months",
-  "skills": "Node.js, Express, SQLite"
-}
-```
-
-## PUT Request Example
-
-Endpoint:
-
-`PUT /api/internships/INT001`
-
-Use the same JSON structure as the POST example, with updated values.
-
-## DELETE Request Example
-
-`DELETE /api/internships/INT001`
-
-## Validation
-
-The API validates:
-
-- Required fields
-- Text data types
-- Allowed work modes: Remote, Hybrid and On-site
-- Optional field data types
-- Pagination parameters
-
-## HTTP Status Codes
-
-| Status | Meaning |
-|---|---|
-| 200 | Successful request |
-| 201 | Resource created |
-| 400 | Invalid request data |
-| 404 | Internship not found |
-| 500 | Internal server error |
-
-## Health Check
-
-`GET /api/health`
-
-Checks whether the API and SQLite database are working.
+- **Rate Limiting:** Restricts repeated requests from the same client IP.
+- **Security Headers:** Includes Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy.
+- **Input Validation:** Validates application information on both frontend and backend.
+- **Parameterized Queries:** Uses prepared SQL statements.
+- **Request Size Limit:** JSON request body is limited to 20 KB.
+- **Duplicate Protection:** Prevents duplicate applications.
+- **Error Handling:** Returns structured error responses.
 
 ## Testing
 
-CRUD operations and API endpoints were tested locally using Postman.
+Run the backend test suite:
+
+```bash
+npm test
+```
+
+### Latest Test Result
+
+- Total tests: 10
+- Passed: 10
+- Failed: 0
+
+All 10 tests passed in the latest recorded test run.
+
+## Security Checklist
+
+- [x] Server-side input validation
+- [x] Client-side application validation
+- [x] Rate limiting
+- [x] Security response headers
+- [x] Parameterized SQL queries
+- [x] Duplicate application protection
+- [x] Request body size restriction
+- [x] Automated security and application tests
 
 ## Repository
 
-https://github.com/Prashantkumar0987/responsive-internship-board
+GitHub: https://github.com/Prashantkumar0987/responsive-internship-board
 
-## Author
+---
 
-Prashant Kumar
+**Project:** Responsive Internship Board  
+**Task:** EdVyro Full Stack Development task-4
