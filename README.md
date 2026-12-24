@@ -6,6 +6,74 @@ A full-stack internship listing platform built using HTML, CSS, JavaScript, Node
 
 The Responsive Internship Board allows users to explore internship opportunities, search internship listings and submit applications through an application form.
 
+## EdVyro Task 04 – Secure Application Integration
+
+This repository contains the integrated implementation for EdVyro Full Stack Development Task 04.
+
+### Task 04 Implementation
+
+The existing internship board frontend is integrated with a Node.js and Express.js backend API.
+
+**Implemented Deliverables:**
+
+1. **Frontend and API Integration**
+   - Fetches internship listings from the backend API.
+   - Displays loading and error states.
+   - Supports internship search and filtering.
+
+2. **Secure Application Form**
+   - Client-side application validation.
+   - Server-side application validation.
+   - Duplicate application protection.
+
+3. **Backend Security**
+   - IP-based rate limiting.
+   - Security response headers.
+   - Parameterized SQL queries.
+   - Request body size restriction.
+
+4. **Automated Testing**
+   - Application validation tests.
+   - Security header tests.
+   - Rate-limiting tests.
+   - SQL injection protection tests.
+   - Application submission tests.
+
+### Task 04 Deliverable Locations
+
+| Deliverable | Location |
+|---|---|
+| Integrated frontend | `backend/public/` |
+| API routes | `backend/routes/` |
+| Application handling | `backend/src/applications.js` |
+| Security implementation | `backend/src/security.js` |
+| Shared validation | `backend/shared/` |
+| Automated tests | `backend/test/` |
+
+### Test Report
+
+Run the tests using:
+
+```bash
+npm test
+```
+
+Latest recorded result:
+
+- Total tests: 10
+- Passed: 10
+- Failed: 0
+
+### Security Checklist
+
+- [x] Client-side validation
+- [x] Server-side validation
+- [x] Rate limiting
+- [x] Security headers
+- [x] Parameterized SQL queries
+- [x] Duplicate application protection
+- [x] Automated tests
+
 ### Features
 
 - Responsive internship listing interface.
