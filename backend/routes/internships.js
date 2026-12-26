@@ -1,25 +1,27 @@
 
-const express = require("express");
-const { randomUUID } = require("crypto");
+'use strict';
 
-function createInternshipRouter(db) {
+const express = require('express');
+const { randomUUID } = require('node:crypto');
+const { createLogger } = require('../src/logger');
+
+function createInternshipRouter(db, { logger = createLogger() } = {}) {
     const router = express.Router();
 
-    // Validate internship data
     function validateInternship(data) {
         const requiredFields = [
-            "title",
-            "company",
-            "domain",
-            "location",
-            "work_mode",
-            "description"
+            'title',
+            'company',
+            'domain',
+            'location',
+            'work_mode',
+            'description'
         ];
 
         for (const field of requiredFields) {
             if (
-                typeof data[field] !== "string" ||
-                data[field].trim() === ""
+                typeof data[field] !== 'string' ||
+                data[field].trim() === ''
             ) {
                 return `${field} is required`;
             }
@@ -29,14 +31,14 @@ function createInternshipRouter(db) {
     }
 
     // GET: List internships with pagination and search
-    router.get("/", (req, res) => {
+    router.get('/', (req, res) => {
         try {
             const page = Number(req.query.page) || 1;
             const limit = Number(req.query.limit) || 10;
 
-            const q = typeof req.query.q === "string"
+            const q = typeof req.query.q === 'string'
                 ? req.query.q.trim()
-                : "";
+                : '';
 
             if (
                 !Number.isInteger(page) ||
@@ -47,7 +49,7 @@ function createInternshipRouter(db) {
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Invalid page or limit"
+                    message: 'Invalid page or limit'
                 });
             }
 
@@ -58,7 +60,7 @@ function createInternshipRouter(db) {
                 ? `WHERE title LIKE ?
                    OR company LIKE ?
                    OR domain LIKE ?`
-                : "";
+                : '';
 
             const params = q
                 ? [search, search, search]
@@ -90,17 +92,21 @@ function createInternshipRouter(db) {
             });
 
         } catch (error) {
-            console.error("Error fetching internships:", error);
+            logger.error('internships.fetch_failed', {
+                error_name: error.name,
+                error_message: error.message,
+                request_id: req.id
+            });
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to fetch internships"
+                message: 'Failed to fetch internships'
             });
         }
     });
 
     // GET: Get internship by ID
-    router.get("/:id", (req, res) => {
+    router.get('/:id', (req, res) => {
         try {
             const internship = db.prepare(`
                 SELECT *
@@ -111,7 +117,7 @@ function createInternshipRouter(db) {
             if (!internship) {
                 return res.status(404).json({
                     success: false,
-                    message: "Internship not found"
+                    message: 'Internship not found'
                 });
             }
 
@@ -121,17 +127,21 @@ function createInternshipRouter(db) {
             });
 
         } catch (error) {
-            console.error("Error fetching internship:", error);
+            logger.error('internship.fetch_by_id_failed', {
+                error_name: error.name,
+                error_message: error.message,
+                request_id: req.id
+            });
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to fetch internship"
+                message: 'Failed to fetch internship'
             });
         }
     });
 
     // POST: Create internship
-    router.post("/", (req, res) => {
+    router.post('/', (req, res) => {
         try {
             const error = validateInternship(req.body);
 
@@ -149,25 +159,17 @@ function createInternshipRouter(db) {
                 location,
                 work_mode,
                 description,
-                stipend = "",
-                duration = "",
-                skills = ""
+                stipend = '',
+                duration = '',
+                skills = ''
             } = req.body;
 
             const id = randomUUID();
 
             db.prepare(`
                 INSERT INTO internships (
-                    id,
-                    title,
-                    company,
-                    domain,
-                    location,
-                    work_mode,
-                    description,
-                    stipend,
-                    duration,
-                    skills
+                    id, title, company, domain, location,
+                    work_mode, description, stipend, duration, skills
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `).run(
@@ -185,22 +187,26 @@ function createInternshipRouter(db) {
 
             return res.status(201).json({
                 success: true,
-                message: "Internship created successfully",
+                message: 'Internship created successfully',
                 data: { id }
             });
 
         } catch (error) {
-            console.error("Error creating internship:", error);
+            logger.error('internship.create_failed', {
+                error_name: error.name,
+                error_message: error.message,
+                request_id: req.id
+            });
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to create internship"
+                message: 'Failed to create internship'
             });
         }
     });
 
     // PUT: Update internship
-    router.put("/:id", (req, res) => {
+    router.put('/:id', (req, res) => {
         try {
             const error = validateInternship(req.body);
 
@@ -218,9 +224,9 @@ function createInternshipRouter(db) {
                 location,
                 work_mode,
                 description,
-                stipend = "",
-                duration = "",
-                skills = ""
+                stipend = '',
+                duration = '',
+                skills = ''
             } = req.body;
 
             const result = db.prepare(`
@@ -253,27 +259,31 @@ function createInternshipRouter(db) {
             if (result.changes === 0) {
                 return res.status(404).json({
                     success: false,
-                    message: "Internship not found"
+                    message: 'Internship not found'
                 });
             }
 
             return res.status(200).json({
                 success: true,
-                message: "Internship updated successfully"
+                message: 'Internship updated successfully'
             });
 
         } catch (error) {
-            console.error("Error updating internship:", error);
+            logger.error('internship.update_failed', {
+                error_name: error.name,
+                error_message: error.message,
+                request_id: req.id
+            });
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to update internship"
+                message: 'Failed to update internship'
             });
         }
     });
 
     // DELETE: Delete internship
-    router.delete("/:id", (req, res) => {
+    router.delete('/:id', (req, res) => {
         try {
             const result = db.prepare(`
                 DELETE FROM internships
@@ -283,21 +293,25 @@ function createInternshipRouter(db) {
             if (result.changes === 0) {
                 return res.status(404).json({
                     success: false,
-                    message: "Internship not found"
+                    message: 'Internship not found'
                 });
             }
 
             return res.status(200).json({
                 success: true,
-                message: "Internship deleted successfully"
+                message: 'Internship deleted successfully'
             });
 
         } catch (error) {
-            console.error("Error deleting internship:", error);
+            logger.error('internship.delete_failed', {
+                error_name: error.name,
+                error_message: error.message,
+                request_id: req.id
+            });
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to delete internship"
+                message: 'Failed to delete internship'
             });
         }
     });

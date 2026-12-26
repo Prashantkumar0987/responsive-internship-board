@@ -2,13 +2,19 @@
 'use strict';
 
 const express = require('express');
+const { randomUUID } = require('node:crypto');
+
 const { validateApplication } = require('../shared/validate-application');
 const { fail, ok } = require('./app-helpers');
 const { rateLimit } = require('./security');
+const { createLogger } = require('./logger');
 
 function applicationsRouter(
   db,
-  { limit = { windowMs: 10 * 60 * 1000, max: 5 } } = {}
+  {
+    limit = { windowMs: 10 * 60 * 1000, max: 5 },
+    logger = createLogger()
+  } = {}
 ) {
   const router = express.Router();
 
@@ -62,9 +68,9 @@ function applicationsRouter(
           VALUES (?, ?, ?, ?, ?, ?)
         `);
 
-        const id = require('node:crypto').randomUUID();
+        const id = randomUUID();
 
-        const saved = insert.run(
+        insert.run(
           id,
           internship.id,
           clean.name,
@@ -74,9 +80,11 @@ function applicationsRouter(
         );
 
         // 5. Log without personal information
-        console.log(
-          `application saved internship=${internship.id} id=${id}`
-        );
+        logger.info('application.saved', {
+          internship_id: internship.id,
+          application_id: id,
+          request_id: req.id
+        });
 
         return ok(
           res,
@@ -101,7 +109,10 @@ function applicationsRouter(
           );
         }
 
-        console.error('Application submission failed:', error.message);
+        logger.error('application.submission_failed', {
+          error_name: error.name,
+          request_id: req.id
+        });
 
         return fail(
           res,

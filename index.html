@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore internship opportunities across technology, design, analytics and cybersecurity.">
+  <meta name="theme-color" content="#101827">
+  <title>InternHub | Find Your Next Opportunity</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#" class="logo" aria-label="InternHub home">
+        <span class="logo-icon">I</span>
+        Intern<span>Hub</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#internships">Internships</a>
+        <a href="#about">About</a>
+      </div>
+
+      <a href="#internships" class="nav-button">Explore Jobs</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+
+        <span class="eyebrow">
+          <span class="live-dot"></span>
+          YOUR CAREER STARTS HERE
+        </span>
+
+        <h1>
+          Discover Opportunities.<br>
+          <span>Build Your Future.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore internships, develop real-world skills,
+          and take the first step toward your dream career.
+        </p>
+
+        <a href="#internships" class="primary-button">
+          Explore Internships <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="hero-stats">
+          <div>
+            <strong id="totalCount">05</strong>
+            <span>Opportunities</span>
+          </div>
+          <div>
+            <strong>04</strong>
+            <span>Career Domains</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Student Focused</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Internship section -->
+    <section class="internship-section" id="internships">
+
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-label">OPPORTUNITIES</span>
+            <h2>Find Your Internship</h2>
+            <p>Discover opportunities that match your interests and skills.</p>
+          </div>
+
+          <span class="availability">
+            <span class="live-dot"></span>
+            Opportunities available
+          </span>
+        </div>
+
+        <!-- Search and filters -->
+        <div class="filter-panel">
+
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <label class="visually-hidden" for="searchInput">
+              Search internships
+            </label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by title, skill or location..."
+              autocomplete="off"
+            >
+            <button id="clearSearch" class="clear-button"
+                    type="button" aria-label="Clear search" hidden>
+              ×
+            </button>
+          </div>
+
+          <div class="filter-group">
+
+            <div class="filter-field">
+              <label for="domainFilter">Domain</label>
+              <select id="domainFilter">
+                <option value="all">All Domains</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="UI/UX">UI/UX</option>
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="Cyber Security">Cyber Security</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="modeFilter">Work Mode</label>
+              <select id="modeFilter">
+                <option value="all">All Modes</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+
+            <button id="resetFilters" class="reset-button" type="button">
+              Reset Filters
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Results information -->
+        <div class="results-bar">
+          <p id="resultCount" aria-live="polite">Loading internships...</p>
+          <span>Latest opportunities</span>
+        </div>
+
+        <!-- Loading state -->
+        <div id="loadingState" class="state-box" role="status">
+          <div class="loader"></div>
+          <p>Finding opportunities for you...</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="errorState" class="state-box" hidden>
+          <div class="state-icon">!</div>
+          <h3>Something went wrong</h3>
+          <p>We couldn't load the internships. Please try again.</p>
+          <button id="retryButton" class="primary-button" type="button">
+            Try Again
+          </button>
+        </div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="state-box" hidden>
+          <div class="state-icon">⌕</div>
+          <h3>No internships found</h3>
+          <p>Try another keyword or change your filters.</p>
+          <button id="emptyReset" class="primary-button" type="button">
+            Clear Filters
+          </button>
+        </div>
+
+        <!-- Internship cards -->
+        <div
+          class="internship-grid"
+          id="internshipGrid"
+          aria-label="Internship listings"
+          aria-busy="true"
+        ></div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+      <div class="container about-content">
+        <span class="section-label">WHY INTERNHUB?</span>
+        <h2>Your Journey Starts With One Opportunity.</h2>
+        <p>
+          InternHub helps students explore fictional internship
+          opportunities across different career domains.
+          Discover skills, explore work modes and take your
+          first step toward professional growth.
+        </p>
+        <a href="#internships" class="primary-button">
+          Find Opportunities →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Internship details dialog -->
+  <dialog id="detailsDialog" class="details-dialog"
+          aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <span class="section-label">INTERNSHIP DETAILS</span>
+      <button class="close-dialog" id="closeDialog"
+              type="button" aria-label="Close details">×</button>
+    </div>
+
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <!-- Application dialog -->
+  <dialog id="applicationDialog" class="details-dialog"
+          aria-labelledby="applicationTitle">
+    <div class="dialog-header">
+      <span class="section-label">APPLICATION FORM</span>
+      <button class="close-dialog" id="closeApplication"
+              type="button" aria-label="Close application">×</button>
+    </div>
+
+    <h2 id="applicationTitle">Apply for Internship</h2>
+    <p id="applicationRole" class="application-role"></p>
+
+    <form id="applicationForm">
+      <input type="hidden" id="applicationId">
+
+      <div class="form-field">
+        <label for="applicantName">Full Name *</label>
+        <input id="applicantName" name="name"
+               type="text" required minlength="2"
+               maxlength="80" autocomplete="name">
+      </div>
+
+      <div class="form-field">
+        <label for="applicantEmail">Email Address *</label>
+        <input id="applicantEmail" name="email"
+               type="email" required autocomplete="email">
+      </div>
+
+      <div class="form-field">
+        <label for="applicantMessage">Why are you interested?</label>
+        <textarea id="applicantMessage" name="message"
+                  rows="4" maxlength="1000"></textarea>
+      </div>
+
+     <p class="form-note">
+       Your application will be submitted to the internship platform.
+     </p>
+      <button class="primary-button submit-button" type="submit">
+        Submit Application
+      </button>
+
+      <p id="formMessage" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#home" class="logo">
+        <span class="logo-icon">I</span>
+        Intern<span>Hub</span>
+      </a>
+
+      <p>© 2026 InternHub. Built for learning and development.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

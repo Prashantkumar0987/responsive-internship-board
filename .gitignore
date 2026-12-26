@@ -1,12 +1,14 @@
-# Dependencies
 node_modules/
 
-# Environment variables
+# Environment files
 .env
 .env.*
+!.env.example
 
 # SQLite database files
+database/*.db
+database/*.db-shm
+database/*.db-wal
 **/*.db
 **/*.db-shm
 **/*.db-wal
-**/*.db-journal
