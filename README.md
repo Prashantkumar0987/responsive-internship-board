@@ -1,283 +1,209 @@
+﻿
+# Responsive Internship Board
 
-# InternHub – Responsive Internship Board
+A full-stack internship listing platform built using HTML, CSS, JavaScript, Node.js, Express.js and SQLite.
 
 ## Project Overview
 
-InternHub is a responsive internship listing website developed using HTML, CSS and JavaScript.
+Responsive Internship Board is a full-stack web application that allows users to explore internship opportunities, search and filter listings, view internship details, and submit applications through a secure application form.
 
-It helps students explore fictional internship opportunities across multiple domains.
+## EdVyro Task 04 – Production-Ready Capstone
 
-## Technologies Used
+This project represents the production-ready implementation for EdVyro Full Stack Development Task 04.
 
+### Key Deliverables
+
+**1. Frontend and API Integration**
+- Fetches internship listings from the backend API.
+- Displays loading, error, and retry states.
+- Supports internship search and filtering.
+- Displays internship details and application status.
+
+**2. Secure Application Form**
+- Client-side application validation.
+- Server-side application validation.
+- Duplicate application protection.
+- Handles successful and failed submissions.
+- Prevents applications for closed internships.
+
+**3. Backend Security**
+- IP-based rate limiting.
+- Security response headers.
+- Parameterized SQL queries.
+- Request body size restriction.
+- Structured logging.
+- Request ID tracking.
+
+**4. Production Operations**
+- Health and readiness endpoints.
+- Centralized application logging.
+- Request ID tracking.
+- Automated security and operational tests.
+
+## Technology Stack
+
+**Frontend**
 - HTML5
 - CSS3
-- JavaScript (Vanilla JS)
-- Git and GitHub
+- JavaScript
 
-## Features
+**Backend**
+- Node.js
+- Express.js
+- SQLite
+- better-sqlite3
 
-- Responsive mobile, tablet and desktop design
-- Internship listing cards
-- Live search functionality
-- Domain-based filtering
-- Work-mode filtering
-- Combined search and filters
-- Internship details dialog
-- Application form with validation
-- Empty state
-- Loading state
-- Error and retry state
-- Keyboard accessibility
-- Reduced-motion support
-
-## Internship Domains
-
-1. Full Stack Development
-2. UI/UX
-3. Data Analytics
-4. Cyber Security
+**Development Tools**
+- Git
+- GitHub
+- VS Code
+- Node.js built-in test runner
 
 ## Project Structure
 
+```text
 responsive-internship-board/
 │
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+├── .gitignore
+│
+└── backend/
+    ├── database/
+    │   ├── db.js
+    │   └── schema.sql
+    │
+    ├── routes/
+    │   └── internships.js
+    │
+    ├── scripts/
+    │   └── smoke-check.mjs
+    │
+    ├── src/
+    │   ├── app.js
+    │   ├── app-helpers.js
+    │   ├── applications.js
+    │   ├── health.js
+    │   ├── logger.js
+    │   ├── request-id.js
+    │   └── security.js
+    │
+    ├── test/
+    │   ├── ops.test.js
+    │   ├── security.test.js
+    │   └── test-db.js
+    │
+    ├── .env.example
+    ├── package.json
+    └── server.js
+```
 
-## How to Run
+## Installation and Setup
 
-1. Clone this repository.
-2. Open the folder in VS Code.
-3. Install the Live Server extension.
-4. Right-click index.html.
-5. Select Open with Live Server.
-
-## Testing Error State
-
-Open the website with:
-
-?demoError=1
-
-This demonstrates the error and retry functionality.
-
-## Data Source
-
-The project uses five fictional internship records
-provided in the EdVyro project pack.
-
-## Application Form
-
-The application form is a frontend demonstration.
-No real applications are transmitted or stored.
-
-## Screenshots
-
-Add screenshots of:
-- Desktop homepage
-- Mobile homepage
-- Search results
-- Filtered results
-- Internship details
-
-## Live Demo
-
-Add your deployed website URL here.
-
-## GitHub Repository
-
-[Add your GitHub repository URL here.](https://github.com/Prashantkumar0987/responsive-internship-board.git)
-
-## Author
-
-Prashant Kumar
-
-## Screenshots
-
-### Desktop Homepage
-![Desktop](c:\Users\prash\OneDrive\Pictures\Screenshots\desktop.png.png)
-
-### Mobile Homepage
-![Mobile](c:\Users\prash\OneDrive\Pictures\Screenshots\mobile.png.jpeg )
-
-### Search Results
-![Search](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
-
-### Filtered Results
-![Filter](c:\Users\prash\OneDrive\Pictures\Screenshots\search,domain.png.png)
-
-### Internship Details
-![Details](c:\Users\prash\OneDrive\Pictures\Screenshots\details.png.png)
-
-## Live Demo
-https://prashantkumar0987.github.io/responsive-internship-board/
-
-
-
-# Backend – REST API Documentation
-
-## Overview
-
-The InternHub backend is a RESTful API developed using Node.js, Express.js and SQLite. It supports internship management through CRUD operations, input validation and pagination.
-
-## Technologies
-
-- Node.js
-- Express.js
-- SQLite
-- Better-SQLite3
-- JavaScript
-- Postman
-
-## Installation
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Prashantkumar0987/responsive-internship-board.git
+```
 
+### 2. Navigate to Backend
+
+```bash
 cd responsive-internship-board/backend
+```
 
+### 3. Install Dependencies
+
+```bash
 npm install
 ```
 
-## Environment Configuration
+### 4. Configure Environment Variables
 
-Create a `.env` file inside the backend folder:
+Create a local `.env` file using `.env.example` as a reference.
 
-```env
-PORT=5000
-NODE_ENV=development
-DATABASE_PATH=./internships.db
-```
-
-## Run the Application
-
-Start development server:
-
-```bash
-npm run dev
-```
-
-Start production server:
-
-```bash
-npm start
-```
-
-API Base URL:
-
-`http://localhost:5000`
-
-## Database Setup
-
-The project uses SQLite with Better-SQLite3.
-
-The database table is automatically created using:
-
-`database/schema.sql`
-
-To insert sample internship records:
+### 5. Seed the Database
 
 ```bash
 npm run seed
 ```
 
-Five sample internship records are included.
+### 6. Start the Backend Server
+
+```bash
+npm start
+```
+
+Application URL:
+
+`http://localhost:5000`
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm start` | Start the backend server |
+| `npm run dev` | Start development server using Nodemon |
+| `npm run seed` | Seed the internship database |
+| `npm test` | Run automated tests |
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/internships` | Get all internships |
-| GET | `/api/internships/:id` | Get internship by ID |
-| POST | `/api/internships` | Create internship |
-| PUT | `/api/internships/:id` | Update internship |
-| DELETE | `/api/internships/:id` | Delete internship |
-| GET | `/api/health` | Database health check |
+| GET | `/api/health` | Check API health |
+| GET | `/api/ready` | Check application readiness |
+| GET | `/api/internships` | Retrieve internship listings |
+| GET | `/api/internships/:id` | Retrieve an internship by ID |
+| POST | `/api/internships/:id/applications` | Submit an internship application |
 
-## Pagination
+## Security Implementation
 
-Example:
+- Client-side and server-side input validation.
+- IP-based rate limiting.
+- Security response headers.
+- Parameterized SQL queries.
+- Duplicate application protection.
+- Request body size restriction.
+- Structured logging.
+- Request ID tracking.
+- Centralized error handling.
 
-`GET /api/internships?page=1&limit=5`
+## Automated Testing
 
-Response includes:
+Run the test suite from the backend directory:
 
-- Current page
-- Records per page
-- Total records
-- Total pages
-
-Maximum page limit: 100 records.
-
-## POST Request Example
-
-Endpoint:
-
-`POST /api/internships`
-
-Content-Type: `application/json`
-
-```json
-{
-  "title": "Backend Developer Intern",
-  "company": "Example Technologies",
-  "domain": "Full Stack Development",
-  "location": "Remote",
-  "work_mode": "Remote",
-  "description": "Work with Node.js and Express.",
-  "stipend": "8000/month",
-  "duration": "3 Months",
-  "skills": "Node.js, Express, SQLite"
-}
+```bash
+npm test
 ```
 
-## PUT Request Example
+Latest verified local test result:
 
-Endpoint:
+- Total tests: 15
+- Passed: 15
+- Failed: 0
 
-`PUT /api/internships/INT001`
+## Security Checklist
 
-Use the same JSON structure as the POST example, with updated values.
-
-## DELETE Request Example
-
-`DELETE /api/internships/INT001`
-
-## Validation
-
-The API validates:
-
-- Required fields
-- Text data types
-- Allowed work modes: Remote, Hybrid and On-site
-- Optional field data types
-- Pagination parameters
-
-## HTTP Status Codes
-
-| Status | Meaning |
-|---|---|
-| 200 | Successful request |
-| 201 | Resource created |
-| 400 | Invalid request data |
-| 404 | Internship not found |
-| 500 | Internal server error |
-
-## Health Check
-
-`GET /api/health`
-
-Checks whether the API and SQLite database are working.
-
-## Testing
-
-CRUD operations and API endpoints were tested locally using Postman.
+- [x] Frontend and backend API integration
+- [x] Client-side validation
+- [x] Server-side validation
+- [x] Rate limiting
+- [x] Security response headers
+- [x] Parameterized SQL queries
+- [x] Duplicate application protection
+- [x] Request body size restriction
+- [x] Structured logging
+- [x] Request ID tracking
+- [x] Health and readiness checks
+- [x] Automated testing
 
 ## Repository
 
-https://github.com/Prashantkumar0987/responsive-internship-board
+GitHub: https://github.com/Prashantkumar0987/responsive-internship-board
 
-## Author
-
-Prashant Kumar
+**Project:** Responsive Internship Board  
+**Program:** EdVyro Full Stack Development  
+**Task:** 04 – Production-Ready Capstone
